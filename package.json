@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "kind": "service",
+  "name": "Run Logs",
+  "publisher": "03pie",
+  "description": "Records and serves workbench run archives.",
+  "categories": ["Diagnostics"],
+  "license": "MIT",
+  "repository": "https://github.com/03PIE-Eve/Loom-Runtime-Logs",
+  "updateSource": {
+    "repository": "https://github.com/03PIE-Eve/Loom-Runtime-Logs",
+    "repositoryId": 1481657479
+  }
+}

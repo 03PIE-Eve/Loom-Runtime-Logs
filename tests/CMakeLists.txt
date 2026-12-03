@@ -1,0 +1,28 @@
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+add_executable(plugin_runtime_log_retention_tests log_retention.cpp)
+target_link_libraries(plugin_runtime_log_retention_tests PRIVATE plugin_runtime_desktop_logging)
+plugin_runtime_target_defaults(plugin_runtime_log_retention_tests)
+add_test(NAME logging.l5_retention COMMAND plugin_runtime_log_retention_tests "${CMAKE_CURRENT_BINARY_DIR}/artifacts")
+set_tests_properties(logging.l5_retention PROPERTIES LABELS "logging;qt;ui" TIMEOUT 45)
+
+add_executable(plugin_runtime_logging_durability archive_durability.cpp)
+target_link_libraries(plugin_runtime_logging_durability PRIVATE plugin_runtime_desktop_logging)
+plugin_runtime_target_defaults(plugin_runtime_logging_durability)
+set(durability_cases short first_short pressure unconfirmed concurrent_close windowless_run observed_run)
+if(WIN32)
+    target_link_libraries(plugin_runtime_logging_durability PRIVATE Advapi32)
+    list(APPEND durability_cases inaccessible)
+endif()
+foreach(case IN LISTS durability_cases)
+    add_test(NAME logging.l3_${case} COMMAND plugin_runtime_logging_durability "${case}")
+    set_tests_properties(logging.l3_${case} PROPERTIES LABELS "logging;qt" TIMEOUT 30)
+endforeach()
+
+add_executable(plugin_runtime_logging_query log_query.cpp)
+target_link_libraries(plugin_runtime_logging_query PRIVATE plugin_runtime_desktop_logging)
+plugin_runtime_target_defaults(plugin_runtime_logging_query)
+add_dependencies(plugin_runtime_logging_query plugin_runtime_log_query)
+add_test(NAME logging.l6_query COMMAND plugin_runtime_logging_query "${CMAKE_CURRENT_BINARY_DIR}/artifacts"
+    "$<TARGET_FILE:plugin_runtime_log_query>")
+set_tests_properties(logging.l6_query PROPERTIES LABELS "logging;qt" TIMEOUT 30)

@@ -1,0 +1,22 @@
+name: Plugin release artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      sdk-tag:
+        description: Immutable official Workbench SDK Release tag
+        required: true
+        type: string
+        default: sdk-v1.0.0
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    # The public, immutable SDK release pins the build recipe as well as the SDK.
+    uses: 03PIE-Eve/Loom/.github/workflows/plugin-release-artifact.yml@sdk-v1.0.0
+    with:
+      sdk-tag: ${{ inputs.sdk-tag }}
+      preset: msvc-release
+      native: true

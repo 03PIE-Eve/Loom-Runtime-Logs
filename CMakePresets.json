@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "msvc-release",
+      "displayName": "PluginRuntime Run Logs / Qt 5.15.2 / MSVC / Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+        "BUILD_TESTING": "ON",
+        "CMAKE_PREFIX_PATH": "$env{PLUGIN_RUNTIME_WORKBENCH_SDK};$env{PLUGIN_RUNTIME_QT5152_ROOT}"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "msvc-release", "configurePreset": "msvc-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "msvc-release",
+      "configurePreset": "msvc-release",
+      "environment": {
+        "PATH": "$env{PLUGIN_RUNTIME_QT5152_ROOT}/bin;$env{PLUGIN_RUNTIME_WORKBENCH_SDK}/bin;$penv{PATH}"
+      },
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
