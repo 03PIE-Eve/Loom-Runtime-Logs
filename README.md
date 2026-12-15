@@ -1,6 +1,6 @@
 # Run Logs
 
-Run Logs records and serves workbench archives. It builds the `platform.desktop.logs` service package and the read-only `plugin_runtime_log_query` command. The plugin version comes from `project()` in `CMakeLists.txt`. This release uses Workbench SDK 1.0.0 and bundle contract 6.
+Run Logs records and serves workbench archives. It builds the `platform.desktop.logs` service package and the read-only `plugin_runtime_log_query` command. The plugin version comes from `project()` in `CMakeLists.txt`. This release uses Workbench SDK 1.1.0 and bundle contract 7.
 
 ## Build
 
@@ -48,7 +48,7 @@ When the source catalog encounters a damaged segment, `--sources` still prints r
 
 ## GitHub Release
 
-Build from the `msvc-release` preset. Use a tag matching the plugin version, such as `v1.0.0`, and attach `plugin_runtime_desktop_logs.pluginpkg` and `plugin-release.json` from `build/msvc-release/bin/system/packages/` before publishing an immutable Release. The manifest records the exact archive digest and the installed Workbench SDK version and bundle contract. Keep both filenames as generated.
+Build from the `msvc-release` preset. Use a tag matching the plugin version, such as `v1.1.0`, and attach `plugin_runtime_desktop_logs.pluginpkg` and `plugin-release.json` from `build/msvc-release/bin/system/packages/` before publishing an immutable Release. The manifest records the exact archive digest and the installed Workbench SDK version and bundle contract. Keep both filenames as generated.
 
 ## License
 
