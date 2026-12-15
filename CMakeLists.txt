@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(PluginRuntimeRuntimeLogs VERSION 1.0.0 LANGUAGES CXX)
+project(PluginRuntimeRuntimeLogs VERSION 1.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -8,7 +8,7 @@ if(MSVC AND PLUGIN_RUNTIME_MSVC_SHOWINCLUDES_PREFIX)
     set(CMAKE_CL_SHOWINCLUDES_PREFIX "${PLUGIN_RUNTIME_MSVC_SHOWINCLUDES_PREFIX}")
 endif()
 
-find_package(WorkbenchHost 1.0.0 EXACT CONFIG REQUIRED)
+find_package(WorkbenchHost 1.1.0 EXACT CONFIG REQUIRED)
 include("${WorkbenchHost_CMAKE_DIR}/BundledService.cmake")
 set(PLUGIN_RUNTIME_SDK_VERSION "${PluginRuntime_VERSION}")
 function(plugin_runtime_target_defaults target)
