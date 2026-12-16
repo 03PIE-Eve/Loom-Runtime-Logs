@@ -837,6 +837,17 @@ Result<std::uint64_t> RuntimeLogArchive::reserveSequence()
         return Output::failure(makeError(ErrorCode::InvalidArgument, "output sequence exhausted"));
     return Output::success(++d.lastSequence);
 }
+Result<void> RuntimeLogArchive::advanceSequence(std::uint64_t floor)
+{
+    auto& d = *impl_;
+    if (std::this_thread::get_id() != d.owner)
+        return Result<void>::failure(makeError(ErrorCode::WrongThread, "archive sequence requires owner"));
+    std::lock_guard<std::mutex> guard(d.mutex);
+    if (d.stopping || d.state.accepted || d.lastSequence)
+        return Result<void>::failure(makeError(ErrorCode::InvalidArgument, "archive already issued output sequences"));
+    d.lastSequence = floor;
+    return Result<void>::success();
+}
 Result<std::uint64_t> RuntimeLogArchive::writePlatform(std::string text, OutputLevel level, OutputDiagnostic diagnostic)
 {
     using Output = Result<std::uint64_t>;

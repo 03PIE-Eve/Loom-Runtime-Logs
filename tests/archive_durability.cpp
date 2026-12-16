@@ -1,3 +1,6 @@
+/** @file archive_durability.cpp
+ * @brief 验证归档写入、失败结算和重挂后的输出序号。
+ */
 #include "runtime_log_archive_p.hpp"
 
 #include <QCoreApplication>
@@ -147,6 +150,20 @@ void observedRun(const QString& workspace)
     REQUIRE(second && second->entry.sequence == next.value() && second->entry.text == "Persisted after unsubscription");
 }
 
+/** @brief 切换到新的日志运行时，输出序号承接内存记录，新运行的 eventId 独立开始。 */
+void resumedRun(const QString& workspace)
+{
+    RuntimeLogArchive archive(workspace, "resumed-run");
+    REQUIRE(archive.advanceSequence(1500).hasValue());
+    REQUIRE(!archive.advanceSequence(1).hasValue());
+    const auto next = archive.writePlatform("logs resumed");
+    REQUIRE(next.hasValue() && next.value() == 1501);
+    REQUIRE(!archive.advanceSequence(5000).hasValue());
+    archive.finish(true);
+    verifyTerminal(archive, true);
+    const auto row = readSavedLogEvent(workspace, archive.currentRun(), 1);
+    REQUIRE(row && row->entry.sequence == 1501);
+}
 void pressure(const QString& workspace)
 {
     std::mutex mutex;
@@ -311,6 +328,7 @@ int main(int argc, char** argv)
         else if (test == "unconfirmed") unconfirmed(workspace.path());
         else if (test == "concurrent_close") concurrentClose(workspace.path());
         else if (test == "windowless_run") windowlessRun(workspace.path());
+        else if (test == "resumed_run") resumedRun(workspace.path());
         else if (test == "observed_run") observedRun(workspace.path());
 #ifdef Q_OS_WIN
         else if (test == "inaccessible") inaccessible(workspace.path());

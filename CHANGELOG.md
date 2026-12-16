@@ -1,5 +1,10 @@
 # Run Logs
 
+## 2.0.0
+
+- Archive a stopped logging session and resume logging with the host's current output sequence.
+- Build the logging service and query tool against Workbench SDK 2.0.0 and contract 8.
+
 ## 1.1.0
 
 - Build the bundled logging service and its read-only query tool with Workbench SDK 1.1.0 and bundle contract 7.
