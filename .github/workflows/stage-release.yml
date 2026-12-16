@@ -1,0 +1,27 @@
+# 单独手动提交已经验证的制品，构建流程只读。
+name: Stage release assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact-id:
+        description: Verified plugin-release-assets artifact ID
+        required: true
+        type: string
+      draft-id:
+        description: Existing draft release ID
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+    uses: 03PIE-Eve/Loom/.github/workflows/stage-release.yml@sdk-v2.0.0
+    with:
+      artifact-id: ${{ inputs.artifact-id }}
+      draft-id: ${{ inputs.draft-id }}
