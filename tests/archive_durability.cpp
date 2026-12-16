@@ -1,3 +1,6 @@
+/** @file archive_durability.cpp
+ * @brief 验证归档写入、失败结算和重挂后的输出序号。
+ */
 #include "runtime_log_archive_p.hpp"
 
 #include <QCoreApplication>
