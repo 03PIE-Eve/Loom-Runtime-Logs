@@ -9,7 +9,7 @@ set_tests_properties(logging.l5_retention PROPERTIES LABELS "logging;qt;ui" TIME
 add_executable(plugin_runtime_logging_durability archive_durability.cpp)
 target_link_libraries(plugin_runtime_logging_durability PRIVATE plugin_runtime_desktop_logging)
 plugin_runtime_target_defaults(plugin_runtime_logging_durability)
-set(durability_cases short first_short pressure unconfirmed concurrent_close windowless_run observed_run)
+set(durability_cases short first_short pressure unconfirmed concurrent_close windowless_run observed_run resumed_run)
 if(WIN32)
     target_link_libraries(plugin_runtime_logging_durability PRIVATE Advapi32)
     list(APPEND durability_cases inaccessible)

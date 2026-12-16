@@ -54,6 +54,8 @@ public:
                            std::optional<OperationId> notification = {}) override;
     quint64 append(LogRecord record) override;
     Result<std::uint64_t> reserveSequence() override;
+    /** @brief 恢复写入时保持桌面输出号单调递增。 */
+    Result<void> advanceSequence(std::uint64_t floor) override;
     Result<void> subscribePlatform(PlatformObserver observer) override;
     void unsubscribePlatform() override;
     std::vector<std::pair<QString, LogRecord>> recentNotifications(std::size_t limit) const override;
