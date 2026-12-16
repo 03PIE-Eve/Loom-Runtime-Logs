@@ -14,7 +14,7 @@ permissions:
 jobs:
   package:
     # 固定已发布的构建流程，SDK 制品由输入标签和 CMake 精确版本共同校验。
-    uses: 03PIE-Eve/Loom/.github/workflows/plugin-release-artifact.yml@sdk-v1.1.0
+    uses: 03PIE-Eve/Loom/.github/workflows/plugin-release-artifact.yml@sdk-v2.0.0
     with:
       sdk-tag: ${{ inputs.sdk-tag }}
       preset: msvc-release

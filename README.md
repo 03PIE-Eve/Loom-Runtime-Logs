@@ -50,6 +50,8 @@ When the source catalog encounters a damaged segment, `--sources` still prints r
 
 Build from the `msvc-release` preset. Use a tag matching the plugin version, such as `v2.0.0`, and attach `plugin_runtime_desktop_logs.pluginpkg` and `plugin-release.json` from `build/msvc-release/bin/system/packages/` before publishing an immutable Release. The manifest records the exact archive digest and the installed Workbench SDK version and bundle contract. Keep both filenames as generated.
 
+If you cannot upload from the build machine, run **Stage release assets** on `main` with the `plugin-release-assets` artifact ID and the ID of a draft targeting the same commit. The shared [Loom upload workflow](https://github.com/03PIE-Eve/Loom/blob/sdk-v2.0.0/.github/workflows/stage-release.yml) checks both attachments without granting write access to package builds. It leaves publication to the release owner.
+
 ## License
 
 First-party code uses the [MIT License](LICENSE). The packaged extension includes its license text.
