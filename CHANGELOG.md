@@ -1,5 +1,9 @@
 # Run Logs
 
+## 2.1.0
+
+- Rebuild the runtime log service and its read-only query tool with Workbench SDK 2.1.0 and contract 8. The archive format is unchanged.
+
 ## 2.0.0
 
 - Archive a stopped logging session and resume logging with the host's current output sequence.
