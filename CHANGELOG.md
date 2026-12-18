@@ -1,5 +1,9 @@
 # Run Logs
 
+## 2.2.0
+
+- Build the logging service and read-only query tool with Workbench SDK 2.2.0, PluginRuntime SDK 1.0.0 and bundle contract 9.
+
 ## 2.1.0
 
 - Rebuild the runtime log service and its read-only query tool with Workbench SDK 2.1.0 and contract 8. The archive format is unchanged.
